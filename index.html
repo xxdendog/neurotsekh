@@ -84,10 +84,10 @@
 <!-- первый экран -->
 <section class="hero">
   <div class="hero-text">
-    <h1>Внедряем нейросети в работу компании, не выпуская данные из-под контроля</h1>
-    <p class="lead">Автоматизируем продажи, поддержку, документы и отчётность для малого и среднего бизнеса. Подключаем любые модели — GPT, Claude, YandexGPT, GigaChat или открытые нейросети на вашем сервере — и выбираем схему по тому, насколько чувствительны данные.</p>
+    <h1>Отдадим рутину нейросетям. Данные оставим у вас.</h1>
+    <p class="lead">Счета, ответы клиентам, отчёты, поиск по регламентам — это может делать ИИ. А ваши люди займутся тем, ради чего вы их нанимали.</p>
     <div class="hero-cta">
-      <a class="btn" href="#contact">Получить аудит процессов <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="#contact">Бесплатный аудит <svg><use href="#i-arrow"/></svg></a>
       <a class="btn ghost" href="#calc">Посчитать экономию</a>
     </div>
     <ul class="facts">
@@ -138,8 +138,8 @@
 <section class="band" id="tasks">
   <div class="wrap">
     <div class="head">
-      <h2>Где нейросети снимают рутину быстрее всего</h2>
-      <p class="lead">Начинаем с процесса, а не с технологии. ИИ готовит, решение остаётся за человеком.</p>
+      <h2>Что можно отдать ИИ уже сейчас</h2>
+      <p class="lead">ИИ готовит черновик — человек проверяет и решает.</p>
     </div>
     <div class="cases" id="cases">
       <article class="case">
@@ -183,12 +183,74 @@
   </div>
 </section>
 
+<!-- один день: без ИИ и с ним, переключатель -->
+<section class="band day" id="day">
+  <div class="wrap">
+    <div class="head">
+      <h2>Один вторник Ани — без ИИ и с ним</h2>
+      <p class="lead">Аня — менеджер по продажам. Её мы придумали, но такой день наверняка знаком вашей команде.</p>
+    </div>
+    <div class="day-grid" id="day-box">
+      <div class="day-who">
+        <svg class="ava" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><clipPath id="ava-clip"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+          <circle class="ava-bg" cx="100" cy="100" r="96"/>
+          <g clip-path="url(#ava-clip)">
+            <path d="M56 104c0-42 19-66 44-66s44 24 44 66v46H56Z" fill="#3a2a22"/>
+            <path d="M28 214c0-44 31-70 72-70s72 26 72 70Z" fill="#00a86b"/>
+            <path d="M86 118h28v26a14 14 0 0 1-28 0Z" fill="#e3ad87"/>
+            <path d="M84 152l16 13 16-13" fill="none" stroke="#04140d" stroke-width="3" stroke-linejoin="round" opacity=".3"/>
+            <ellipse cx="100" cy="96" rx="36" ry="40" fill="#f2c6a0"/>
+            <path d="M63 92c3-26 18-42 38-42 19 0 33 13 37 36-17-2-33-9-44-21-6 13-17 22-31 27Z" fill="#3a2a22"/>
+          </g>
+          <g fill="#1d1612"><circle cx="86" cy="101" r="3.6"/><circle cx="114" cy="101" r="3.6"/></g>
+          <g class="sad" fill="none" stroke="#1d1612" stroke-linecap="round">
+            <path d="M77 90l13-4M123 90l-13-4" stroke-width="3"/>
+            <path d="M89 122q11-7 22 0" stroke-width="3"/>
+            <path d="M80 109q6 3 12 0M108 109q6 3 12 0" stroke-width="1.6" opacity=".45"/>
+            <g transform="translate(138 28)">
+              <rect width="44" height="34" rx="8" fill="#fff" stroke="#04140d" stroke-width="2"/>
+              <path d="m7 9 15 10 15-10" stroke="#04140d" stroke-width="2"/>
+              <circle cx="43" cy="2" r="12" fill="#ef5d84" stroke="none"/>
+              <text x="43" y="6.5" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" stroke="none">37</text>
+            </g>
+          </g>
+          <g class="happy" fill="none" stroke="#1d1612" stroke-linecap="round">
+            <path d="M77 88q7-4 14-1M123 88q-7-4-14-1" stroke-width="3"/>
+            <path d="M87 116q13 12 26 0" stroke-width="3"/>
+            <circle cx="78" cy="114" r="6" fill="#ff9db3" stroke="none" opacity=".6"/>
+            <circle cx="122" cy="114" r="6" fill="#ff9db3" stroke="none" opacity=".6"/>
+            <path d="M160 28c1.4 9 5.6 13.2 14.6 14.6-9 1.4-13.2 5.6-14.6 14.6-1.4-9-5.6-13.2-14.6-14.6 9-1.4 13.2-5.6 14.6-14.6Z" fill="#00a86b" stroke="none"/>
+            <path d="M141 64c.6 3.8 2.4 5.6 6.2 6.2-3.8.6-5.6 2.4-6.2 6.2-.6-3.8-2.4-5.6-6.2-6.2 3.8-.6 5.6-2.4 6.2-6.2Z" fill="#00a86b" stroke="none"/>
+          </g>
+        </svg>
+        <p class="day-name"><b>Аня</b>менеджер по продажам</p>
+        <div class="day-toggle" role="group" aria-label="Какой день показать">
+          <button type="button" aria-pressed="true" data-ai="0">Без ИИ</button>
+          <button type="button" aria-pressed="false" data-ai="1">С ИИ</button>
+        </div>
+        <dl class="day-sum">
+          <div><dt>Рутина за день</dt><dd><span class="was">5 ч</span><span class="now">1,5 ч</span></dd></div>
+          <div><dt>Ушла с работы</dt><dd><span class="was">19:10</span><span class="now">17:30</span></dd></div>
+        </dl>
+      </div>
+      <ol class="day-line">
+        <li style="--i:0"><time>9:00</time><span class="day-i"><svg class="ic"><use href="#i-mail"/></svg></span><p><span class="was">Разбирает 37 писем и заявок. Половина — спам и «а сколько стоит?».</span><span class="now">Заявки уже разобраны: горячие сверху, спам отсеян, на «сколько стоит?» ответил ассистент.</span></p></li>
+        <li style="--i:1"><time>10:30</time><span class="day-i"><svg class="ic"><use href="#i-doc"/></svg></span><p><span class="was">Собирает КП из прайса и старых файлов, сверяет цены вручную.</span><span class="now">Проверяет готовые черновики КП и отправляет. Пятнадцать минут на всё.</span></p></li>
+        <li style="--i:2"><time>13:00</time><span class="day-i"><svg class="ic"><use href="#i-1c"/></svg></span><p><span class="was">Обедает за компьютером: клиент ждёт счёт, а 1С не торопится.</span><span class="now">Спокойно обедает. Счёт в 1С подготовлен и ждёт одного клика.</span></p></li>
+        <li style="--i:3"><time>15:30</time><span class="day-i"><svg class="ic"><use href="#i-phone"/></svg></span><p><span class="was">Вспоминает, кому обещала перезвонить. Одного клиента забыла.</span><span class="now">CRM напомнила о трёх звонках и подсказала, о чём говорили в прошлый раз.</span></p></li>
+        <li style="--i:4"><time>18:00</time><span class="day-i"><svg class="ic"><use href="#i-chart"/></svg></span><p><span class="was">Сводит отчёт за неделю из пяти таблиц. Уходит в 19:10.</span><span class="now">Отчёт собрался сам. В 17:30 Аня уходит домой — или едет на встречу с крупным клиентом.</span></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- безопасность: зоны размещения и паспорт иконками -->
 <section class="band sec" id="security">
   <div class="wrap">
     <div class="head">
-      <h2>Безопасность заложена в архитектуру, а не только в договор</h2>
-      <p class="lead">Чем чувствительнее данные, тем ближе к вам работает модель — вплоть до сервера в вашем офисе.</p>
+      <h2>Ваши данные остаются вашими</h2>
+      <p class="lead">Чем секретнее данные, тем ближе к вам работает модель. Договоры и финансы вообще не покидают офис.</p>
     </div>
     <div class="sec-grid">
       <div class="rings">
@@ -208,7 +270,7 @@
       </div>
 
       <article class="passport">
-        <header><h3>Паспорт безопасности проекта</h3><span>прикладываем к договору</span></header>
+        <header><h3>Девять обещаний, которые мы пишем в договор</h3><span>не на словах, а отдельным приложением</span></header>
         <ul class="pp">
           <li><span class="pp-i"><svg class="ic"><use href="#i-nda"/></svg></span><b>NDA до старта</b><span>до первого вашего документа</span></li>
           <li><span class="pp-i"><svg class="ic"><use href="#i-mask"/></svg></span><b>Обезличивание</b><span>имена и реквизиты → метки</span></li>
@@ -229,8 +291,8 @@
 <section class="band" id="models">
   <div class="wrap">
     <div class="head">
-      <h2>Работаем со всеми нейросетями и не привязываем к одной</h2>
-      <p class="lead">Все запросы идут через один шлюз. Модель подбираем под задачу и данные, а заменить её — дело одной настройки.</p>
+      <h2>Любые нейросети. Без привязки к одной</h2>
+      <p class="lead">Модель подорожала или пропал доступ — переключим за пару часов. Всё остальное продолжит работать.</p>
     </div>
 
     <div class="hub" id="hub">
@@ -286,27 +348,32 @@
 <section class="band" id="steps" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <h2>От аудита до работающей системы — около трёх месяцев</h2>
-      <p class="lead">Платите поэтапно. Решение идти дальше принимаете по цифрам пилота.</p>
+      <h2>Три месяца от разговора до работающей системы</h2>
+      <p class="lead">Платите по шагам. Идём дальше, только если пилот дал результат.</p>
     </div>
     <div class="steps">
       <div class="scale" aria-hidden="true"><span></span><div><span>старт</span><span>4 нед.</span><span>8 нед.</span><span>12 нед.</span><span>дальше</span></div></div>
       <div class="step">
-        <div class="step-t"><span class="step-i free"><svg class="ic"><use href="#i-search"/></svg></span><div><h3>Аудит процессов <span>1–2 недели · бесплатно</span></h3><p>Карта процессов: где ИИ окупится первым, а где он не нужен.</p></div></div>
+        <div class="step-t"><span class="step-i free"><svg class="ic"><use href="#i-search"/></svg></span><div><h3>Аудит процессов <span>1–2 недели · бесплатно</span></h3><p>Говорим с вами и командой. Показываем, где ИИ окупится, и честно — где он не нужен.</p></div></div>
         <div class="bar"><b class="free" style="--s:0%;--w:12.5%">аудит</b></div>
       </div>
       <div class="step">
-        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-flask"/></svg></span><div><h3>Пилот <span>2–4 недели</span></h3><p>Один процесс на реальных данных. Метрика не достигнута — внедрение не оплачиваете.</p></div></div>
+        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-flask"/></svg></span><div><h3>Пилот <span>2–4 недели</span></h3><p>Пробуем на одном процессе и живых данных. Не сработало — за внедрение не платите.</p></div></div>
         <div class="bar"><b style="--s:12.5%;--w:25%">пилот</b></div>
       </div>
       <div class="step">
-        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-plug"/></svg></span><div><h3>Внедрение <span>4–8 недель</span></h3><p>1С и CRM, роли и доступы, журналы, обучение команды.</p></div></div>
+        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-plug"/></svg></span><div><h3>Внедрение <span>4–8 недель</span></h3><p>Подключаем 1С и CRM, настраиваем доступы, учим команду.</p></div></div>
         <div class="bar"><b style="--s:37.5%;--w:37.5%">внедрение</b></div>
       </div>
       <div class="step">
-        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-pulse"/></svg></span><div><h3>Сопровождение <span>по подписке</span></h3><p>Качество ответов, обновление моделей, новые сценарии.</p></div></div>
+        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-pulse"/></svg></span><div><h3>Сопровождение <span>по подписке</span></h3><p>Следим, чтобы ИИ не ошибался, обновляем модели, добавляем новое.</p></div></div>
         <div class="bar"><b class="open" style="--s:75%;--w:25%">поддержка</b></div>
       </div>
+    </div>
+    <div class="ways">
+      <div><span class="way-i"><svg class="ic"><use href="#i-chat"/></svg></span><b>Говорим по-человечески</b><p>Без «пайплайнов» и «эмбеддингов». Объясняем так, чтобы понял любой в команде.</p></div>
+      <div><span class="way-i"><svg class="ic"><use href="#i-search"/></svg></span><b>Честно скажем «не надо»</b><p>Если процесс проще оставить как есть, так и скажем. Проект ради проекта нам не нужен.</p></div>
+      <div><span class="way-i"><svg class="ic"><use href="#i-users"/></svg></span><b>Не бросаем команду</b><p>Люди должны доверять ИИ, а не бояться его. Показываем, объясняем, отвечаем на вопросы.</p></div>
     </div>
   </div>
 </section>
@@ -315,8 +382,8 @@
 <section class="band calc" id="calc">
   <div class="wrap">
     <div class="head">
-      <h2>Сколько стоит рутина в вашей компании</h2>
-      <p class="lead">Подвиньте ползунки под свою команду: часы рутины × доля, которую берёт ИИ × стоимость часа.</p>
+      <h2>Сколько вы платите за рутину</h2>
+      <p class="lead">Подвиньте ползунки — посчитаем на ваших цифрах.</p>
     </div>
     <div class="calc-grid">
       <form class="calc-form" id="calc-form" onsubmit="return false">
@@ -340,7 +407,7 @@
       <div class="result" aria-live="polite">
         <div class="res-top">
           <div>
-            <p class="sub">Можно вернуть в работу ежемесячно</p>
+            <p class="sub">Каждый месяц возвращается в дело</p>
             <p class="big" id="r-money">78 000 ₽</p>
             <p class="sub" id="r-year">≈ 935 000 ₽ в год</p>
           </div>
@@ -355,7 +422,7 @@
           <div><dt><svg class="ic"><use href="#i-clock"/></svg>Освобождается часов в месяц</dt><dd id="r-hours">130</dd></div>
           <div><dt><svg class="ic"><use href="#i-users"/></svg>Это примерно</dt><dd id="r-fte">0,8 ставки</dd></div>
         </dl>
-        <p class="note">Это оценка по вашим цифрам, а не обещание. Точный расчёт по каждому процессу даёт аудит.</p>
+        <p class="note">Это оценка, а не обещание. Точные цифры дадим после аудита.</p>
       </div>
     </div>
   </div>
@@ -366,7 +433,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Цены</h2>
-      <p class="lead">Стоимость фиксируем в договоре после аудита. Нейросети оплачиваете напрямую провайдеру, без нашей наценки: обычно от нескольких тысяч рублей в месяц.</p>
+      <p class="lead">Цену фиксируем в договоре после аудита. За сами нейросети платите провайдеру напрямую, без нашей наценки.</p>
     </div>
     <div class="prices">
       <div class="price hl">
@@ -406,36 +473,36 @@
   <div class="wrap faq-grid">
     <div class="head">
       <h2>Частые вопросы</h2>
-      <p class="lead">Не нашли свой — задайте его в заявке, ответим в течение рабочего дня.</p>
+      <p class="lead">Не нашли свой — спросите в заявке, ответим в тот же день.</p>
     </div>
     <div>
       <details open>
         <summary>Наши данные не утекут в нейросеть?</summary>
-        <p>Персональные данные и реквизиты заменяются метками до того, как текст уйдёт во внешнюю модель, а ответ собирается обратно уже внутри вашего контура. Это важно и по закону: отправка персональных данных в зарубежный сервис по 152-ФЗ считается трансграничной передачей, о которой нужно уведомлять Роскомнадзор. Для коммерческой тайны ставим модель на ваш сервер — тогда наружу не уходит вообще ничего.</p>
+        <p>Нет. Имена, телефоны и реквизиты заменяем метками ещё у вас — наружу уходит только обезличенный текст. Договоры и финансы читает модель на вашем сервере. Заодно не нарушаете 152-ФЗ: персональные данные не уходят за границу.</p>
       </details>
       <details>
-        <summary>Что будет, если ChatGPT или другой сервис станет недоступен?</summary>
-        <p>Модели подключены через единый шлюз, поэтому замена занимает часы, а не месяцы: переключаемся на российскую или локальную модель, а интеграции и сценарии продолжают работать.</p>
+        <summary>А если ChatGPT станет недоступен?</summary>
+        <p>Переключим на российскую или локальную модель за несколько часов. Интеграции и сценарии продолжат работать.</p>
       </details>
       <details>
         <summary>Нужен ли свой сервер?</summary>
-        <p>Для облачной схемы — нет. Для локальной нужен сервер с видеокартой: для команды в несколько десятков человек часто хватает одного сервера с одной-двумя картами. Подберём конфигурацию под вашу нагрузку или арендуем выделенный сервер в российском дата-центре, если покупать оборудование не хочется.</p>
+        <p>Для облака — нет. Для локальной модели нужен сервер с видеокартой, команде в пару десятков человек обычно хватает одного. Не хотите покупать — арендуем в российском дата-центре.</p>
       </details>
       <details>
         <summary>Мы небольшая компания. Нам это вообще нужно?</summary>
-        <p>Если хотя бы несколько сотрудников по несколько часов в неделю делают одно и то же — переносят данные, отвечают на типовые вопросы, собирают отчёты — внедрение обычно окупается. Аудит бесплатный: если окажется, что выгоды нет, мы так и скажем.</p>
+        <p>Если несколько человек по паре часов в неделю делают одно и то же — скорее всего, окупится. Если нет — честно скажем об этом на бесплатном аудите.</p>
       </details>
       <details>
         <summary>ИИ заменит наших сотрудников?</summary>
-        <p>Задача — снять с людей рутину, а не людей с работы. ИИ готовит черновики, разбирает входящие и ищет информацию, а решения и отправка остаются за сотрудником.</p>
+        <p>Нет. Он забирает скучную часть работы: черновики, сверки, поиск. Решения остаются за людьми.</p>
       </details>
       <details>
         <summary>А если нейросеть ошибётся?</summary>
-        <p>Важные действия — отправка клиенту, проведение документа, оплата — проходят через подтверждение человеком. Ответы ассистента ссылаются на источник, а качество мы замеряем ещё на пилоте, до запуска на всю компанию.</p>
+        <p>Всё важное — отправку клиенту, документы, оплату — подтверждает человек. Ответы ИИ ссылаются на источник, а точность мы проверяем ещё на пилоте.</p>
       </details>
       <details>
         <summary>Что потребуется от нас?</summary>
-        <p>Ответственный со стороны компании, 2–3 часа в неделю на встречи во время пилота и доступ к тестовым данным. Всё остальное делаем мы.</p>
+        <p>Один ответственный, пара часов в неделю на созвоны во время пилота и доступ к тестовым данным. Остальное — на нас.</p>
       </details>
     </div>
   </div>
@@ -445,8 +512,8 @@
 <section class="band contact" id="contact">
   <div class="wrap contact-grid">
     <div>
-      <h2>Начнём с бесплатного аудита</h2>
-      <p class="lead">Расскажите, где команда теряет больше всего времени. NDA подпишем по первому запросу.</p>
+      <h2>Что у вас отнимает больше всего времени?</h2>
+      <p class="lead">Напишите пару строк — перезвоним в течение рабочего дня. Продавать с порога не будем: сначала разберёмся, нужен ли вам ИИ вообще.</p>
       <ol class="next">
         <li class="on"><span class="n"><svg class="ic"><use href="#i-mail"/></svg></span><b>Заявка</b><small>сегодня</small></li>
         <li><span class="n"><svg class="ic"><use href="#i-phone"/></svg></span><b>Созвон</b><small>в течение рабочего дня</small></li>
@@ -466,13 +533,13 @@
         <div class="in"><label for="f-contact">Телефон или Telegram</label><input id="f-contact" name="contact" autocomplete="tel" required><span class="err"></span></div>
       </div>
       <div class="in"><label for="f-company">Компания и сфера</label><input id="f-company" name="company" autocomplete="organization" placeholder="Например, оптовая торговля, 25 сотрудников"><span class="err"></span></div>
-      <div class="in"><label for="f-task">Что хотите автоматизировать</label><textarea id="f-task" name="task" placeholder="Менеджеры тратят полдня на счета и КП…"></textarea><span class="err"></span></div>
+      <div class="in"><label for="f-task">Что хотите отдать ИИ</label><textarea id="f-task" name="task" placeholder="Например: менеджеры полдня собирают КП…"></textarea><span class="err"></span></div>
       <label class="agree" id="f-agree-wrap"><input type="checkbox" id="f-agree" name="agree"><span>Согласен на обработку персональных данных по <a href="#privacy">политике конфиденциальности</a></span></label>
       <button class="btn" type="submit">Отправить заявку <svg><use href="#i-arrow"/></svg></button>
       <p class="hint">Данные из формы видим только мы и используем только для ответа.</p>
       <div class="done" role="status">
         <svg><use href="#i-check"/></svg>
-        <h3>Спасибо, заявка заполнена</h3>
+        <h3>Спасибо! Заявка заполнена</h3>
         <p class="lead">Это демонстрационная версия сайта: форма пока никуда не отправляет данные. При запуске подключим её к почте, CRM или Telegram.</p>
       </div>
     </form>
@@ -485,7 +552,7 @@
   <div class="wrap">
     <div>
       <a class="logo" href="#top"><svg><use href="#i-logo"/></svg>Нейроцех</a>
-      <p>Внедряем искусственный интеллект в малый и средний бизнес и автоматизируем рабочие процессы. Безопасно для данных.</p>
+      <p>Отдаём рутину нейросетям, а данные бережём. Для малого и среднего бизнеса.</p>
     </div>
     <div>
       <b>Разделы</b>

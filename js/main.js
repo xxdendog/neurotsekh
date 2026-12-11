@@ -5,6 +5,8 @@
    4. Форма заявки (без отправки — демо)
    5. Полоски времени в карточках процессов — растут при появлении
    6. Схема подключения — провода и бегущие данные
+   7. Один день Ани — переключатель «без ИИ / с ИИ»
+   8. Появление блоков при прокрутке
 */
 {
   document.documentElement.classList.add('js');
@@ -242,4 +244,43 @@
   const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawHub); };
   new ResizeObserver(redraw).observe(hub);
   document.fonts?.ready.then(redraw);
+
+  /* ---------- 7. один день Ани ----------
+     Когда блок впервые показался, день сам переключается на «с ИИ» —
+     если посетитель ещё не нажал переключатель. */
+  const day = $('day-box');
+  const dayBtns = [...day.querySelectorAll('.day-toggle button')];
+  let dayTouched = false;
+  const setAI = (on) => {
+    day.classList.toggle('is-ai', on);
+    dayBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.ai === '1') === on)));
+  };
+  dayBtns.forEach((b) => b.addEventListener('click', () => { dayTouched = true; setAI(b.dataset.ai === '1'); }));
+  if (!reduce) {
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      setTimeout(() => { if (!dayTouched) setAI(true); }, 2800);
+    }, { rootMargin: '0px 0px -35% 0px' }).observe(day); // верх блока поднялся выше 65% экрана
+  }
+
+  /* ---------- 8. появление при прокрутке ----------
+     Соседи появляются лесенкой. После появления класс снимаем,
+     чтобы задержка не мешала ховерам. */
+  if (!reduce) {
+    const items = document.querySelectorAll('.band .head, .case, .day-who, .day-line li, .rings, .passport, .step, .ways > div, .result, .price, details, .next li');
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      io.unobserve(el);
+      el.classList.add('seen');
+      setTimeout(() => { el.classList.remove('reveal', 'seen'); el.style.removeProperty('--rd'); }, 1400);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => {
+      const i = [...el.parentNode.children].indexOf(el);
+      el.style.setProperty('--rd', (i % 4) * 90 + 'ms');
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
 }
