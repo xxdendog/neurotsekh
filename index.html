@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нейроцех — внедрение ИИ в малый и средний бизнес</title>
-<meta name="claude:search" content="Одностраничный сайт-визитка компании, которая внедряет искусственный интеллект и нейросети в малый и средний бизнес и автоматизирует рабочие процессы с упором на безопасность данных. На первом экране — живой макет защищённого шлюза: заявка обезличивается, уходит в выбранную модель и возвращается результатом. Дальше таблица «было / стало», уровни размещения данных, список нейросетей, этапы внедрения, калькулятор экономии, цены, вопросы и форма заявки. Белый фон, изумрудные и розовые блоки, ночные зелёные панели.">
+<meta name="claude:search" content="Одностраничный сайт-визитка компании, которая внедряет искусственный интеллект и нейросети в малый и средний бизнес и автоматизирует рабочие процессы с упором на безопасность данных. На первом экране — живой макет защищённого шлюза. Дальше карточки процессов со схемами «источник — ИИ — результат» и сравнением времени, схема зон безопасности и паспорт безопасности иконками, интерактивная схема подключения систем компании к нейросетям через шлюз, этапы внедрения, калькулятор экономии с диаграммой, цены, вопросы и форма заявки.">
 <meta name="description" content="Внедряем нейросети в продажи, поддержку, документооборот и отчётность малого и среднего бизнеса. Любые модели — от GPT и Claude до GigaChat и локальных нейросетей на вашем сервере. NDA, обезличивание данных, 152-ФЗ.">
 <meta property="og:title" content="Нейроцех — внедрение ИИ в малый и средний бизнес">
 <meta property="og:description" content="Автоматизируем рутину нейросетями и не выпускаем данные из-под контроля.">
@@ -17,11 +17,49 @@
 </head>
 <body>
 
+<!-- иконки: линейные, 24×24, цвет и толщина задаются классом .ic -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#00a86b"/><path d="M9 22V12.5a3.5 3.5 0 0 1 7 0V19.5a3.5 3.5 0 0 0 7 0V10" fill="none" stroke="#04140d" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="10" r="2.6" fill="#fff"/><circle cx="9" cy="22" r="2.6" fill="#fff"/></symbol>
+
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/><path d="M7.5 9h9M7.5 12.5h6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M3 14.8h18M9 4v16"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12"/><path d="M9 7.5h6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.8c0-.7.6-1.3 1.3-1.3h7.4l8.3 8.3-8.7 8.7Z"/><circle cx="8.2" cy="8.2" r="1.5"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6 1.6v-8Z"/></symbol>
+  <symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M15 4v16M5.5 8h1.5M11 8h2M11 11.5h2M17 8h1.5M17 11.5h1.5M17 15h1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><rect x="5" y="12" width="3.4" height="5.5" rx="1"/><rect x="10.3" y="8" width="3.4" height="9.5" rx="1"/><rect x="15.6" y="4" width="3.4" height="13.5" rx="1"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4c.8 5.2 3.3 7.7 8.5 8.5-5.2.8-7.7 3.3-8.5 8.5-.8-5.2-3.3-7.7-8.5-8.5C7.7 11.7 10.2 9.2 11 4Z"/><path d="M19 2.5V7M16.75 4.75h4.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 12s3.3-6 9-6c1.5 0 2.8.4 4 1M21 12s-3.3 6-9 6c-1.5 0-2.8-.4-4-1"/><path d="M9.9 14.1a3 3 0 0 1 4.2-4.2"/><path d="M4 20 20 4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.5a3 3 0 0 1 0 6M17.5 14.2a5.5 5.5 0 0 1 3 5.3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.3"/><circle cx="18.5" cy="5.5" r="2.3"/><circle cx="18.5" cy="18.5" r="2.3"/><path d="M7.8 12H10c1.7 0 2.5-.8 2.8-2.4l.4-1.7c.3-1.6 1.1-2.4 3-2.4M10 12c1.7 0 2.5.8 2.8 2.4l.4 1.7c.3 1.6 1.1 2.4 3 2.4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14.5M15 4.5 18.5 8 15 11.5M20 16H5.5M9 12.5 5.5 16 9 19.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.2"/><path d="m11 12.5 9-9M16.5 7l2.5 2.5M14 9.5l2 2"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20a6.5 6.5 0 0 1 10.3-5.3"/><path d="m15 18.2 2.1 2.1 4.2-4.6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M12 7.5h4.5M12 16.5h4.5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.7 3.7 3.7 0 0 1-.6 7.3Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5Z"/></symbol>
+  <symbol id="i-nda" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M8 17c1.2-1.6 2.2-2.6 2.7-1.6.5 1 .6 1.8 1.6.9s1.6-1.5 2.3-.6"/></symbol>
+  <symbol id="i-law" viewBox="0 0 24 24"><path d="M12 3.5v17M8 20.5h8M4.5 7h15"/><path d="M4.5 7 2.5 12.5h4ZM19.5 7l-2 5.5h4Z"/><path d="M2.5 12.5a2 2 0 0 0 4 0M17.5 12.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-nolearn" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/><path d="m3.5 3.5 17 17"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"/><path d="M9.5 8 5.5 12l4 4M5.5 12H15"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.8l1.5 4.2-2 1.4a11 11 0 0 0 6 6l1.4-2 4.2 1.5v2.8a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10.3 3v6.2L4.9 18.4A1.7 1.7 0 0 0 6.4 21h11.2a1.7 1.7 0 0 0 1.5-2.6l-5.4-9.2V3"/><path d="M7.3 15h9.4"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4.5M15 3v4.5M6 7.5h12V11a6 6 0 0 1-12 0Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6.5 5 13 2.5-6.5h4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></symbol>
+  <symbol id="i-1c" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><text x="12" y="15.3" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="8.6" font-weight="700" fill="currentColor" stroke="none">1С</text></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4 3 11.2l6.2 2.3M21 4l-3.2 16-8.6-6.5M21 4 9.2 13.5V19l3.1-3.1"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.6l2.3 11.5h10.4l2.1-8.3H6.4"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M6.2 6.3h.01M8.8 6.3h.01M7 13h6M7 16h4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
 </svg>
 
 <header class="top" id="top">
@@ -96,108 +134,150 @@
   </div>
 </section>
 
-<!-- что автоматизируем -->
+<!-- что автоматизируем: схема «источник — ИИ — результат» и время до и после -->
 <section class="band" id="tasks">
   <div class="wrap">
     <div class="head">
       <h2>Где нейросети снимают рутину быстрее всего</h2>
-      <p class="lead">Начинаем не с технологии, а с процесса: смотрим, где сотрудники тратят часы на повторяющуюся работу, и отдаём её ИИ. Решения — за человеком.</p>
+      <p class="lead">Начинаем с процесса, а не с технологии. ИИ готовит, решение остаётся за человеком.</p>
     </div>
-    <table class="flow">
-      <thead><tr><th>Отдел</th><th>Как сейчас</th><th>Как будет с ИИ</th></tr></thead>
-      <tbody>
-        <tr><td>Продажи</td><td data-l="Как сейчас">Менеджер вручную разбирает заявки, собирает КП из прайса и забывает перезвонить.</td><td data-l="Как будет с ИИ">ИИ оценивает заявку, готовит черновик КП по актуальному прайсу и ставит задачу в CRM.</td></tr>
-        <tr><td>Поддержка</td><td data-l="Как сейчас">Одни и те же вопросы в чатах и почте, ночные обращения ждут до утра.</td><td data-l="Как будет с ИИ">Ассистент отвечает круглосуточно по вашей базе знаний, сложные случаи передаёт человеку вместе с историей.</td></tr>
-        <tr><td>Документы</td><td data-l="Как сейчас">Счета, акты и договоры перепечатывают в 1С, реквизиты сверяют глазами.</td><td data-l="Как будет с ИИ">Документы распознаются, реквизиты сверяются автоматически, в 1С попадают черновики на подтверждение.</td></tr>
-        <tr><td>Финансы и отчёты</td><td data-l="Как сейчас">Отчёт для руководителя собирают из пяти таблиц к концу недели.</td><td data-l="Как будет с ИИ">Сводка по выручке, остаткам и дебиторке приходит сама, а на вопросы по цифрам отвечает чат.</td></tr>
-        <tr><td>Персонал</td><td data-l="Как сейчас">Новичок неделями ищет, где лежат регламенты, и отвлекает коллег.</td><td data-l="Как будет с ИИ">Корпоративный помощник знает инструкции и отвечает со ссылкой на пункт документа.</td></tr>
-        <tr><td>Маркетинг</td><td data-l="Как сейчас">Карточки товаров, тексты и ответы на отзывы пишутся по вечерам.</td><td data-l="Как будет с ИИ">Описания и ответы готовятся в вашем тоне, публикует их сотрудник после проверки.</td></tr>
-      </tbody>
-    </table>
+    <div class="cases" id="cases">
+      <article class="case">
+        <h3>Продажи</h3>
+        <div class="case-flow" aria-hidden="true"><span class="cf"><svg class="ic"><use href="#i-funnel"/></svg></span><i></i><span class="cf ai"><svg class="ic"><use href="#i-spark"/></svg></span><i></i><span class="cf out"><svg class="ic"><use href="#i-doc"/></svg></span></div>
+        <p class="case-cap"><span>Заявка</span><span>ИИ</span><span>КП и задача в CRM</span></p>
+        <div class="case-time"><p>Подготовка КП</p><div><span>вручную</span><i style="--w:100%"></i><b>40 мин</b></div><div class="ai"><span>с ИИ</span><i style="--w:13%"></i><b>5 мин</b></div></div>
+      </article>
+      <article class="case">
+        <h3>Поддержка</h3>
+        <div class="case-flow" aria-hidden="true"><span class="cf"><svg class="ic"><use href="#i-chat"/></svg></span><i></i><span class="cf ai"><svg class="ic"><use href="#i-spark"/></svg></span><i></i><span class="cf out"><svg class="ic"><use href="#i-clock"/></svg></span></div>
+        <p class="case-cap"><span>Вопрос в чате</span><span>ИИ</span><span>Ответ 24/7</span></p>
+        <div class="case-time"><p>Ответ на ночное обращение</p><div><span>вручную</span><i style="--w:100%"></i><b>до утра</b></div><div class="ai"><span>с ИИ</span><i style="--w:3%"></i><b>1 мин</b></div></div>
+      </article>
+      <article class="case">
+        <h3>Документы</h3>
+        <div class="case-flow" aria-hidden="true"><span class="cf"><svg class="ic"><use href="#i-doc"/></svg></span><i></i><span class="cf ai"><svg class="ic"><use href="#i-spark"/></svg></span><i></i><span class="cf out"><svg class="ic"><use href="#i-1c"/></svg></span></div>
+        <p class="case-cap"><span>Скан счёта</span><span>ИИ</span><span>Черновик в 1С</span></p>
+        <div class="case-time"><p>Счёт от поставщика в 1С</p><div><span>вручную</span><i style="--w:100%"></i><b>15 мин</b></div><div class="ai"><span>с ИИ</span><i style="--w:13%"></i><b>2 мин</b></div></div>
+      </article>
+      <article class="case">
+        <h3>Финансы и отчёты</h3>
+        <div class="case-flow" aria-hidden="true"><span class="cf"><svg class="ic"><use href="#i-table"/></svg></span><i></i><span class="cf ai"><svg class="ic"><use href="#i-spark"/></svg></span><i></i><span class="cf out"><svg class="ic"><use href="#i-chart"/></svg></span></div>
+        <p class="case-cap"><span>Пять таблиц</span><span>ИИ</span><span>Сводка руководителю</span></p>
+        <div class="case-time"><p>Недельный отчёт</p><div><span>вручную</span><i style="--w:100%"></i><b>6 ч</b></div><div class="ai"><span>с ИИ</span><i style="--w:4%"></i><b>15 мин</b></div></div>
+      </article>
+      <article class="case">
+        <h3>Персонал</h3>
+        <div class="case-flow" aria-hidden="true"><span class="cf"><svg class="ic"><use href="#i-book"/></svg></span><i></i><span class="cf ai"><svg class="ic"><use href="#i-spark"/></svg></span><i></i><span class="cf out"><svg class="ic"><use href="#i-chat"/></svg></span></div>
+        <p class="case-cap"><span>Регламенты</span><span>ИИ</span><span>Ответ со ссылкой</span></p>
+        <div class="case-time"><p>Найти ответ в регламентах</p><div><span>вручную</span><i style="--w:100%"></i><b>30 мин</b></div><div class="ai"><span>с ИИ</span><i style="--w:4%"></i><b>1 мин</b></div></div>
+      </article>
+      <article class="case">
+        <h3>Маркетинг</h3>
+        <div class="case-flow" aria-hidden="true"><span class="cf"><svg class="ic"><use href="#i-tag"/></svg></span><i></i><span class="cf ai"><svg class="ic"><use href="#i-spark"/></svg></span><i></i><span class="cf out"><svg class="ic"><use href="#i-star"/></svg></span></div>
+        <p class="case-cap"><span>Товар</span><span>ИИ</span><span>Описание и ответы на отзывы</span></p>
+        <div class="case-time"><p>Карточка товара</p><div><span>вручную</span><i style="--w:100%"></i><b>60 мин</b></div><div class="ai"><span>с ИИ</span><i style="--w:17%"></i><b>10 мин</b></div></div>
+      </article>
+    </div>
+    <p class="note cases-note">Время указано для примера, на одну операцию. Цифры по вашим процессам считаем на аудите.</p>
   </div>
 </section>
 
-<!-- безопасность -->
+<!-- безопасность: зоны размещения и паспорт иконками -->
 <section class="band sec" id="security">
   <div class="wrap">
     <div class="head">
       <h2>Безопасность заложена в архитектуру, а не только в договор</h2>
-      <p class="lead">Для каждого процесса решаем, куда данным можно уходить. Чем чувствительнее информация, тем ближе к вам работает модель — вплоть до сервера в вашем офисе.</p>
+      <p class="lead">Чем чувствительнее данные, тем ближе к вам работает модель — вплоть до сервера в вашем офисе.</p>
     </div>
     <div class="sec-grid">
-      <div class="levels">
-        <h3>Где работает модель и что она видит</h3>
-        <div class="zones" aria-hidden="true"><span>Ваш сервер</span><span>Облако в России</span><span>Зарубежное облако</span></div>
-        <div class="level">
-          <div class="level-row"><strong>Облачные модели через шлюз</strong><em>наружу — только обезличенный текст</em></div>
-          <div class="track" style="--to:83%" aria-hidden="true"><i></i><i></i><i></i><b class="dash"></b></div>
-          <p>GPT, Claude, Gemini. Имена, телефоны и реквизиты до них не доходят: шлюз заменяет их метками ещё внутри компании. Подходит для маркетинга, обращений клиентов и работы с открытыми данными.</p>
-        </div>
-        <div class="level">
-          <div class="level-row"><strong>Российское облако</strong><em>данные не покидают РФ</em></div>
-          <div class="track" style="--to:50%" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-          <p>YandexGPT, GigaChat или открытые модели в дата-центре в России. Подходит для персональных данных клиентов и сотрудников.</p>
-        </div>
-        <div class="level">
-          <div class="level-row"><strong>Локально, в вашем контуре</strong><em>наружу не уходит ничего</em></div>
-          <div class="track" style="--to:17%" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-          <p>Qwen, DeepSeek, Llama на вашем сервере. Подходит для договоров, финансов и всего, что относится к коммерческой тайне.</p>
+      <div class="rings">
+        <div class="ring r3">
+          <div class="ring-head"><svg class="ic"><use href="#i-globe"/></svg><b>Зарубежное облако</b><span class="mods">GPT · Claude · Gemini</span></div>
+          <p class="ring-data"><span class="t">[ИМЯ_1]</span><span class="t">[ТЕЛ_1]</span><span class="t">[ИНН_1]</span><em>только обезличенный текст</em></p>
+          <div class="ring r2">
+            <div class="ring-head"><svg class="ic"><use href="#i-cloud"/></svg><b>Облако в России</b><span class="mods">YandexGPT · GigaChat</span></div>
+            <p class="ring-data"><span class="p">ФИО</span><span class="p">Телефоны</span><span class="p">Кадры</span><em>персональные данные</em></p>
+            <div class="ring r1">
+              <div class="ring-head"><svg class="ic"><use href="#i-server"/></svg><b>Ваш сервер</b><span class="mods">Qwen · DeepSeek · Llama</span></div>
+              <p class="ring-data"><span class="p">Договоры</span><span class="p">Финансы</span><span class="p">Ноу-хау</span><em>коммерческая тайна</em></p>
+              <p class="ring-core"><svg class="ic"><use href="#i-lock"/></svg>наружу не уходит ничего</p>
+            </div>
+          </div>
         </div>
       </div>
 
       <article class="passport">
         <header><h3>Паспорт безопасности проекта</h3><span>прикладываем к договору</span></header>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>NDA подписываем до того, как увидим хоть один ваш документ.</li>
-          <li><svg><use href="#i-check"/></svg>Имена, телефоны, реквизиты и суммы заменяются метками до отправки в любую внешнюю модель.</li>
-          <li><svg><use href="#i-check"/></svg>Подключаем модели только на условиях, при которых провайдер не обучается на ваших запросах.</li>
-          <li><svg><use href="#i-check"/></svg>Права по ролям: бухгалтерия не видит переписку продаж, ассистент поддержки — финансы.</li>
-          <li><svg><use href="#i-check"/></svg>Журнал всех запросов к моделям хранится у вас: кто, когда и что отправил.</li>
-          <li><svg><use href="#i-check"/></svg>Отправка клиенту, оплаты и решения о людях — только после подтверждения сотрудником.</li>
-          <li><svg><use href="#i-check"/></svg>Ключи к моделям оформлены на вашу компанию, копий ваших документов у себя не храним.</li>
-          <li><svg><use href="#i-check"/></svg>Наш доступ к системам минимальный и закрывается после сдачи. Код и настройки остаются вам.</li>
-          <li><svg><use href="#i-check"/></svg>Помогаем с 152-ФЗ: согласия, политика обработки данных, уведомление Роскомнадзора.</li>
+        <ul class="pp">
+          <li><span class="pp-i"><svg class="ic"><use href="#i-nda"/></svg></span><b>NDA до старта</b><span>до первого вашего документа</span></li>
+          <li><span class="pp-i"><svg class="ic"><use href="#i-mask"/></svg></span><b>Обезличивание</b><span>имена и реквизиты → метки</span></li>
+          <li><span class="pp-i"><svg class="ic"><use href="#i-nolearn"/></svg></span><b>Без обучения</b><span>модели не учатся на ваших данных</span></li>
+          <li><span class="pp-i"><svg class="ic"><use href="#i-users"/></svg></span><b>Права по ролям</b><span>каждый видит только своё</span></li>
+          <li><span class="pp-i"><svg class="ic"><use href="#i-list"/></svg></span><b>Журнал у вас</b><span>кто, когда и что отправил</span></li>
+          <li><span class="pp-i"><svg class="ic"><use href="#i-user-check"/></svg></span><b>Решает человек</b><span>отправка, оплата, кадры</span></li>
+          <li><span class="pp-i"><svg class="ic"><use href="#i-key"/></svg></span><b>Ключи ваши</b><span>копий документов не храним</span></li>
+          <li><span class="pp-i"><svg class="ic"><use href="#i-exit"/></svg></span><b>Доступ закрываем</b><span>код и настройки — вам</span></li>
+          <li><span class="pp-i"><svg class="ic"><use href="#i-law"/></svg></span><b>152-ФЗ</b><span>согласия, политика, уведомление РКН</span></li>
         </ul>
       </article>
     </div>
   </div>
 </section>
 
-<!-- нейросети -->
+<!-- нейросети: схема «системы компании → шлюз → модели» -->
 <section class="band" id="models">
   <div class="wrap">
     <div class="head">
       <h2>Работаем со всеми нейросетями и не привязываем к одной</h2>
-      <p class="lead">Под каждую задачу подбираем модель по качеству, цене запроса и требованиям к данным. В одной компании спокойно уживаются три-четыре разные модели.</p>
+      <p class="lead">Все запросы идут через один шлюз. Модель подбираем под задачу и данные, а заменить её — дело одной настройки.</p>
     </div>
-    <div class="models">
-      <div>
-        <h3>Зарубежные облачные</h3>
-        <p>Сильнее всего в текстах, анализе и сложных рассуждениях. Работают через шлюз с обезличиванием.</p>
-        <ul><li>GPT <small>OpenAI</small></li><li>Claude <small>Anthropic</small></li><li>Gemini <small>Google</small></li></ul>
-      </div>
-      <div>
-        <h3>Российские</h3>
-        <p>Данные хранятся и обрабатываются в России, удобно оплачивать в рублях.</p>
-        <ul><li>YandexGPT <small>Яндекс</small></li><li>GigaChat <small>Сбер</small></li></ul>
-      </div>
-      <div>
-        <h3>Открытые, для своего сервера</h3>
-        <p>Запускаются внутри компании, без интернета. Платите за сервер, а не за каждый запрос.</p>
-        <ul><li>Qwen</li><li>DeepSeek</li><li>Llama</li><li>Mistral</li></ul>
-      </div>
-    </div>
-    <div class="switch">
-      <div>
-        <h3>Если модель подорожает или станет недоступна, процессы не остановятся</h3>
-        <p class="muted" style="margin-top:12px">Все обращения к нейросетям идут через один шлюз. Замена модели — это смена настройки, а не переписывание системы: интеграции, права и журналы остаются на месте.</p>
-      </div>
-      <div>
-        <h3>Встраиваем в то, чем вы уже пользуетесь</h3>
-        <ul class="integr">
-          <li>1С</li><li>Битрикс24</li><li>amoCRM</li><li>RetailCRM</li><li>МойСклад</li><li>Telegram</li><li>MAX</li><li>WhatsApp</li><li>Почта</li><li>Яндекс 360</li><li>Google Таблицы</li><li>Wildberries и Ozon</li><li>Сайт и чат</li>
+
+    <div class="hub" id="hub">
+      <svg class="hub-wires" aria-hidden="true"></svg>
+      <div class="hub-in">
+        <p class="hub-tag"><svg class="ic"><use href="#i-lock"/></svg>Контур вашей компании</p>
+        <ul class="hub-src" data-w="src">
+          <li><svg class="ic"><use href="#i-1c"/></svg>1С</li>
+          <li><svg class="ic"><use href="#i-kanban"/></svg>Битрикс24</li>
+          <li><svg class="ic"><use href="#i-funnel"/></svg>amoCRM</li>
+          <li><svg class="ic"><use href="#i-box"/></svg>МойСклад</li>
+          <li><svg class="ic"><use href="#i-tg"/></svg>Telegram и MAX</li>
+          <li><svg class="ic"><use href="#i-mail"/></svg>Почта</li>
+          <li><svg class="ic"><use href="#i-cart"/></svg>WB и Ozon</li>
+          <li><svg class="ic"><use href="#i-web"/></svg>Сайт и чат</li>
         </ul>
+        <div class="hub-mid">
+          <div class="hub-gate" data-w="gate">
+            <p class="hub-gate-title"><svg><use href="#i-logo"/></svg>Шлюз Нейроцеха</p>
+            <ul>
+              <li><svg class="ic"><use href="#i-mask"/></svg>Обезличивание</li>
+              <li><svg class="ic"><use href="#i-users"/></svg>Права по ролям</li>
+              <li><svg class="ic"><use href="#i-list"/></svg>Журнал запросов</li>
+              <li><svg class="ic"><use href="#i-route"/></svg>Выбор модели</li>
+            </ul>
+          </div>
+          <div class="hub-node" data-w="local">
+            <p><svg class="ic"><use href="#i-server"/></svg><b>Ваш сервер</b><em>наружу — ничего</em></p>
+            <div class="hub-chips"><span>Qwen</span><span>DeepSeek</span><span>Llama</span><span>Mistral</span></div>
+          </div>
+        </div>
       </div>
+      <div class="hub-out">
+        <div class="hub-node" data-w="ru">
+          <p><svg class="ic"><use href="#i-cloud"/></svg><b>Облако в России</b><em>данные в РФ</em></p>
+          <div class="hub-chips"><span>YandexGPT</span><span>GigaChat</span></div>
+        </div>
+        <div class="hub-node" data-w="world">
+          <p><svg class="ic"><use href="#i-globe"/></svg><b>Зарубежное облако</b><em>только обезличенное</em></p>
+          <div class="hub-chips"><span>GPT</span><span>Claude</span><span>Gemini</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hub-legend">
+      <span><i class="dot pink"></i>данные как есть</span>
+      <span><i class="dot em"></i>обезличенный текст</span>
+      <span><svg class="ic"><use href="#i-swap"/></svg>сменить модель — одна настройка, интеграции остаются</span>
     </div>
   </div>
 </section>
@@ -207,24 +287,24 @@
   <div class="wrap">
     <div class="head">
       <h2>От аудита до работающей системы — около трёх месяцев</h2>
-      <p class="lead">Платите поэтапно и видите результат на каждом шаге. Решение идти дальше принимаете вы — по цифрам пилота.</p>
+      <p class="lead">Платите поэтапно. Решение идти дальше принимаете по цифрам пилота.</p>
     </div>
     <div class="steps">
       <div class="scale" aria-hidden="true"><span></span><div><span>старт</span><span>4 нед.</span><span>8 нед.</span><span>12 нед.</span><span>дальше</span></div></div>
       <div class="step">
-        <div><h3>Аудит процессов <span>1–2 недели · бесплатно</span></h3><p>Разговариваем с руководителем и сотрудниками, рисуем карту процессов, считаем, где ИИ окупится первым, и честно говорим, где он не нужен.</p></div>
+        <div class="step-t"><span class="step-i free"><svg class="ic"><use href="#i-search"/></svg></span><div><h3>Аудит процессов <span>1–2 недели · бесплатно</span></h3><p>Карта процессов: где ИИ окупится первым, а где он не нужен.</p></div></div>
         <div class="bar"><b class="free" style="--s:0%;--w:12.5%">аудит</b></div>
       </div>
       <div class="step">
-        <div><h3>Пилот <span>2–4 недели</span></h3><p>Один процесс на реальных данных. Метрику успеха записываем до старта. Если пилот её не достиг, вы не платите за внедрение и не обязаны продолжать.</p></div>
+        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-flask"/></svg></span><div><h3>Пилот <span>2–4 недели</span></h3><p>Один процесс на реальных данных. Метрика не достигнута — внедрение не оплачиваете.</p></div></div>
         <div class="bar"><b style="--s:12.5%;--w:25%">пилот</b></div>
       </div>
       <div class="step">
-        <div><h3>Внедрение <span>4–8 недель</span></h3><p>Интеграции с 1С и CRM, роли и доступы, журналы, инструкции и обучение команды.</p></div>
+        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-plug"/></svg></span><div><h3>Внедрение <span>4–8 недель</span></h3><p>1С и CRM, роли и доступы, журналы, обучение команды.</p></div></div>
         <div class="bar"><b style="--s:37.5%;--w:37.5%">внедрение</b></div>
       </div>
       <div class="step">
-        <div><h3>Сопровождение <span>по подписке</span></h3><p>Следим за качеством ответов, обновляем модели, добавляем новые сценарии по мере роста.</p></div>
+        <div class="step-t"><span class="step-i"><svg class="ic"><use href="#i-pulse"/></svg></span><div><h3>Сопровождение <span>по подписке</span></h3><p>Качество ответов, обновление моделей, новые сценарии.</p></div></div>
         <div class="bar"><b class="open" style="--s:75%;--w:25%">поддержка</b></div>
       </div>
     </div>
@@ -236,7 +316,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Сколько стоит рутина в вашей компании</h2>
-      <p class="lead">Подвиньте ползунки под свою команду. Расчёт простой: часы рутины × доля, которую берёт ИИ × стоимость часа сотрудника.</p>
+      <p class="lead">Подвиньте ползунки под свою команду: часы рутины × доля, которую берёт ИИ × стоимость часа.</p>
     </div>
     <div class="calc-grid">
       <form class="calc-form" id="calc-form" onsubmit="return false">
@@ -258,17 +338,23 @@
         </div>
       </form>
       <div class="result" aria-live="polite">
-        <p class="sub">Можно вернуть в работу ежемесячно</p>
-        <p class="big" id="r-money">78 000 ₽</p>
-        <p class="sub" id="r-year">≈ 935 000 ₽ в год</p>
-        <dl>
-          <div><dt>Освобождается часов в месяц</dt><dd id="r-hours">130</dd></div>
-          <div><dt>Это примерно</dt><dd id="r-fte">0,8 ставки</dd></div>
-        </dl>
-        <div class="cmp">
-          <div>Рутина сейчас <span style="--w:100%"></span></div>
-          <div>Рутина с ИИ <span id="r-bar" style="--w:70%"></span></div>
+        <div class="res-top">
+          <div>
+            <p class="sub">Можно вернуть в работу ежемесячно</p>
+            <p class="big" id="r-money">78 000 ₽</p>
+            <p class="sub" id="r-year">≈ 935 000 ₽ в год</p>
+          </div>
+          <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="d-bg" cx="60" cy="60" r="48"/>
+            <circle class="d-fg" id="r-donut" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="30 100"/>
+            <text class="d-num" x="60" y="62" id="r-pct">30%</text>
+            <text class="d-cap" x="60" y="80">рутины на ИИ</text>
+          </svg>
         </div>
+        <dl>
+          <div><dt><svg class="ic"><use href="#i-clock"/></svg>Освобождается часов в месяц</dt><dd id="r-hours">130</dd></div>
+          <div><dt><svg class="ic"><use href="#i-users"/></svg>Это примерно</dt><dd id="r-fte">0,8 ставки</dd></div>
+        </dl>
         <p class="note">Это оценка по вашим цифрам, а не обещание. Точный расчёт по каждому процессу даёт аудит.</p>
       </div>
     </div>
@@ -280,32 +366,36 @@
   <div class="wrap">
     <div class="head">
       <h2>Цены</h2>
-      <p class="lead">Стоимость внедрения фиксируем в договоре после аудита. Сами нейросети вы оплачиваете напрямую провайдеру, без нашей наценки: для небольшой компании это обычно от нескольких тысяч рублей в месяц, для локальной модели — сервер или его аренда.</p>
+      <p class="lead">Стоимость фиксируем в договоре после аудита. Нейросети оплачиваете напрямую провайдеру, без нашей наценки: обычно от нескольких тысяч рублей в месяц.</p>
     </div>
     <div class="prices">
       <div class="price hl">
+        <span class="price-i"><svg class="ic"><use href="#i-search"/></svg></span>
         <h3>Аудит</h3>
         <p class="sum">0 ₽</p>
         <p class="when">1–2 недели</p>
-        <p>Карта процессов, список задач для ИИ и расчёт окупаемости. Без обязательств.</p>
+        <p>Карта процессов и расчёт окупаемости. Без обязательств.</p>
       </div>
       <div class="price">
+        <span class="price-i"><svg class="ic"><use href="#i-flask"/></svg></span>
         <h3>Пилот</h3>
         <p class="sum">от 90 000 <small>₽</small></p>
         <p class="when">2–4 недели</p>
-        <p>Один процесс на ваших данных с замером эффекта. Засчитывается в стоимость внедрения.</p>
+        <p>Один процесс с замером эффекта. Засчитывается во внедрение.</p>
       </div>
       <div class="price">
+        <span class="price-i"><svg class="ic"><use href="#i-plug"/></svg></span>
         <h3>Внедрение</h3>
         <p class="sum">от 250 000 <small>₽</small></p>
         <p class="when">4–8 недель</p>
-        <p>Интеграции, шлюз безопасности, роли и доступы, обучение сотрудников.</p>
+        <p>Интеграции, шлюз безопасности, роли, обучение.</p>
       </div>
       <div class="price">
+        <span class="price-i"><svg class="ic"><use href="#i-pulse"/></svg></span>
         <h3>Сопровождение</h3>
         <p class="sum">от 30 000 <small>₽/мес</small></p>
         <p class="when">по подписке</p>
-        <p>Контроль качества, обновление моделей, доработки и новые сценарии.</p>
+        <p>Контроль качества, обновления, новые сценарии.</p>
       </div>
     </div>
   </div>
@@ -356,7 +446,12 @@
   <div class="wrap contact-grid">
     <div>
       <h2>Начнём с бесплатного аудита</h2>
-      <p class="lead">Расскажите, где команда теряет больше всего времени. Ответим в течение рабочего дня и предложим два-три процесса для старта. NDA подпишем по первому запросу.</p>
+      <p class="lead">Расскажите, где команда теряет больше всего времени. NDA подпишем по первому запросу.</p>
+      <ol class="next">
+        <li class="on"><span class="n"><svg class="ic"><use href="#i-mail"/></svg></span><b>Заявка</b><small>сегодня</small></li>
+        <li><span class="n"><svg class="ic"><use href="#i-phone"/></svg></span><b>Созвон</b><small>в течение рабочего дня</small></li>
+        <li><span class="n"><svg class="ic"><use href="#i-search"/></svg></span><b>Аудит</b><small>2–3 процесса для старта</small></li>
+      </ol>
       <ul class="reach">
         <li><span>Телефон</span><a href="tel:+74955550142">+7 495 555-01-42</a></li>
         <li><span>Почта</span><a href="mailto:hello@neurotsekh.ru">hello@neurotsekh.ru</a></li>

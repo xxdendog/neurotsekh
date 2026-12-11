@@ -3,8 +3,11 @@
    2. Живой пример шлюза на первом экране
    3. Калькулятор экономии
    4. Форма заявки (без отправки — демо)
+   5. Полоски времени в карточках процессов — растут при появлении
+   6. Схема подключения — провода и бегущие данные
 */
 {
+  document.documentElement.classList.add('js');
   const $ = (id) => document.getElementById(id);
   const fmt = new Intl.NumberFormat('ru-RU');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -118,7 +121,8 @@
     $('r-year').textContent = '≈ ' + fmt.format(Math.round(money * 12 / 10000) * 10000) + ' ₽ в год';
     $('r-hours').textContent = fmt.format(Math.round(freed));
     $('r-fte').textContent = (fte < 10 ? fte.toFixed(1).replace('.', ',') : Math.round(fte)) + ' ' + plural(fte, 'ставки', 'ставки', 'ставок');
-    $('r-bar').style.setProperty('--w', (100 - share * 100) + '%');
+    $('r-donut').setAttribute('stroke-dasharray', `${share * 100} 100`);
+    $('r-pct').textContent = val('share') + '%';
   }
   function plural(n, one, few, many) {
     if (!Number.isInteger(n)) return few;
@@ -157,4 +161,85 @@
   });
 
   $('year').textContent = new Date().getFullYear();
+
+  /* ---------- 5. полоски времени ---------- */
+  const cases = $('cases');
+  if (reduce) cases.classList.add('in');
+  else {
+    new IntersectionObserver(([e], obs) => {
+      if (e.isIntersecting) { cases.classList.add('in'); obs.disconnect(); }
+    }, { threshold: 0.25 }).observe(cases);
+  }
+
+  /* ---------- 6. схема подключения ----------
+     Узлы раскладывает CSS, провода считаются от их фактических коробок.
+     На широком экране провода идут слева направо; когда схема сложена
+     в столбец — сверху вниз, а к облакам по дорожке у правого края. */
+  const hub = $('hub');
+  const wires = hub.querySelector('.hub-wires');
+  const NS = 'http://www.w3.org/2000/svg';
+  const node = (k) => hub.querySelector(`[data-w=${k}]`);
+  const SPEED = 110; // px/с, скорость бегущей точки
+
+  function box(el) {
+    const r = el.getBoundingClientRect(), h = hub.getBoundingClientRect();
+    const b = { l: r.left - h.left, t: r.top - h.top, r: r.right - h.left, b: r.bottom - h.top };
+    b.cx = (b.l + b.r) / 2; b.cy = (b.t + b.b) / 2;
+    return b;
+  }
+  const horiz = (a, b) => {
+    const dx = (b.l - a.r) / 2;
+    return `M${a.r} ${a.cy}C${a.r + dx} ${a.cy} ${b.l - dx} ${b.cy} ${b.l} ${b.cy}`;
+  };
+  const vert = (a, b) => {
+    const dy = (b.t - a.b) / 2;
+    return `M${a.cx} ${a.b}C${a.cx} ${a.b + dy} ${b.cx} ${b.t - dy} ${b.cx} ${b.t}`;
+  };
+  // по правой дорожке: вправо, вниз, влево — со скруглёнными углами
+  const lane = (a, b, x) => {
+    const r = 12;
+    return `M${a.r} ${a.cy}H${x - r}Q${x} ${a.cy} ${x} ${a.cy + r}V${b.cy - r}Q${x} ${b.cy} ${x - r} ${b.cy}H${b.r}`;
+  };
+
+  function drawHub() {
+    const W = hub.clientWidth, H = hub.clientHeight;
+    wires.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    wires.textContent = '';
+    const src = node('src'), gate = box(node('gate'));
+    const stacked = gate.t > box(src).b;
+    const links = [];
+    if (stacked) links.push([vert(box(src), gate), 'raw']);
+    else [...src.children].forEach((li) => links.push([horiz(box(li), gate), 'raw']));
+    links.push([vert(gate, box(node('local'))), 'raw']);
+    [['ru', 'raw'], ['world', 'ok']].forEach(([k, kind]) => {
+      const t = box(node(k));
+      links.push([stacked ? lane(gate, t, W - 13) : horiz(gate, t), kind]);
+    });
+
+    links.forEach(([d, kind], i) => {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d);
+      wires.appendChild(p);
+      if (reduce) return;
+      const dur = Math.max(1.4, p.getTotalLength() / SPEED);
+      for (let k = 0; k < 2; k++) {
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('r', 4.5);
+        c.setAttribute('class', kind);
+        c.setAttribute('opacity', 0);
+        const begin = -(dur * k / 2 + (i * 0.37) % dur).toFixed(2) + 's';
+        const move = document.createElementNS(NS, 'animateMotion');
+        Object.entries({ path: d, dur: dur + 's', begin, repeatCount: 'indefinite' }).forEach(([a, v]) => move.setAttribute(a, v));
+        const fade = document.createElementNS(NS, 'animate');
+        Object.entries({ attributeName: 'opacity', values: '0;1;1;0', keyTimes: '0;.12;.88;1', dur: dur + 's', begin, repeatCount: 'indefinite' }).forEach(([a, v]) => fade.setAttribute(a, v));
+        c.append(move, fade);
+        wires.appendChild(c);
+      }
+    });
+  }
+
+  let raf = 0;
+  const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawHub); };
+  new ResizeObserver(redraw).observe(hub);
+  document.fonts?.ready.then(redraw);
 }
