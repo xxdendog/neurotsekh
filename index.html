@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нейроцех — внедрение ИИ в малый и средний бизнес</title>
+<meta name="claude:search" content="Одностраничный сайт-визитка компании, которая внедряет искусственный интеллект и нейросети в малый и средний бизнес и автоматизирует рабочие процессы с упором на безопасность данных. На первом экране — живой макет защищённого шлюза: заявка обезличивается, уходит в выбранную модель и возвращается результатом. Дальше таблица «было / стало», уровни размещения данных, список нейросетей, этапы внедрения, калькулятор экономии, цены, вопросы и форма заявки. Белый фон, изумрудные и розовые блоки, ночные зелёные панели.">
+<meta name="description" content="Внедряем нейросети в продажи, поддержку, документооборот и отчётность малого и среднего бизнеса. Любые модели — от GPT и Claude до GigaChat и локальных нейросетей на вашем сервере. NDA, обезличивание данных, 152-ФЗ.">
+<meta property="og:title" content="Нейроцех — внедрение ИИ в малый и средний бизнес">
+<meta property="og:description" content="Автоматизируем рутину нейросетями и не выпускаем данные из-под контроля.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04140d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#00a86b"/><path d="M9 22V12.5a3.5 3.5 0 0 1 7 0V19.5a3.5 3.5 0 0 0 7 0V10" fill="none" stroke="#04140d" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="10" r="2.6" fill="#fff"/><circle cx="9" cy="22" r="2.6" fill="#fff"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Нейроцех — в начало"><svg><use href="#i-logo"/></svg>Нейроцех</a>
+    <nav class="nav" id="nav">
+      <a href="#tasks">Что автоматизируем</a>
+      <a href="#security">Безопасность</a>
+      <a href="#models">Нейросети</a>
+      <a href="#steps">Этапы</a>
+      <a href="#price">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a class="btn" href="#contact">Бесплатный аудит</a>
+    </nav>
+    <a class="btn" href="#contact">Бесплатный аудит</a>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- первый экран -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Внедряем нейросети в работу компании, не выпуская данные из-под контроля</h1>
+    <p class="lead">Автоматизируем продажи, поддержку, документы и отчётность для малого и среднего бизнеса. Подключаем любые модели — GPT, Claude, YandexGPT, GigaChat или открытые нейросети на вашем сервере — и выбираем схему по тому, насколько чувствительны данные.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Получить аудит процессов <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#calc">Посчитать экономию</a>
+    </div>
+    <ul class="facts">
+      <li><svg><use href="#i-check"/></svg>NDA до начала работ</li>
+      <li><svg><use href="#i-check"/></svg>Помогаем выполнить 152-ФЗ</li>
+      <li><svg><use href="#i-check"/></svg>Пилот за 2–4 недели</li>
+    </ul>
+  </div>
+
+  <div class="hero-art">
+    <p class="art-label"><i></i>Так работает защищённый шлюз</p>
+    <div class="gw" id="gw">
+      <div class="gw-bar">
+        <span class="gw-dots"><i></i><i></i><i></i></span>
+        <b>Шлюз Нейроцеха</b>
+        <span class="gw-zone"><svg><use href="#i-lock"/></svg>внутри контура компании</span>
+      </div>
+      <div class="gw-tabs" role="tablist" aria-label="Примеры запросов">
+        <button type="button" role="tab" aria-selected="true" data-i="0">Заявка клиента</button>
+        <button type="button" role="tab" aria-selected="false" data-i="1">Договор</button>
+        <button type="button" role="tab" aria-selected="false" data-i="2">Вопрос сотрудника</button>
+      </div>
+      <ol class="gw-steps">
+        <li class="gw-step on"><span>Источник</span><p id="gw-src"><b>amoCRM, новая заявка.</b> Добрый день! Это <mark class="pii">Марина Соколова</mark>, <mark class="pii">ООО «Вектор»</mark>. Нужен счёт на 40 коробок и срок доставки в Казань. Телефон <mark class="pii">+7 916 555-12-40</mark>.</p></li>
+        <li class="gw-step on"><span>Обезличивание</span><p id="gw-mask">Добрый день! Это <span class="tok">[ИМЯ_1]</span>, <span class="tok">[КОМПАНИЯ_1]</span>. Нужен счёт на 40 коробок и срок доставки в Казань. Телефон <span class="tok">[ТЕЛ_1]</span>.</p></li>
+        <li class="gw-step on"><span>Модель</span><div><div class="chips" id="gw-chips"><span class="sel">Claude</span><span>GPT</span><span>GigaChat</span><span>YandexGPT</span><span>Qwen, локально</span></div><small id="gw-why">В облако уходит только обезличенный текст.</small></div></li>
+        <li class="gw-step on"><span>Результат</span><p id="gw-res">Черновик ответа и счёт в 1С готовы, имя и телефон подставлены обратно внутри контура. Менеджеру осталось нажать «Отправить».</p></li>
+      </ol>
+      <div class="gw-log" id="gw-log" aria-label="Журнал запросов">
+        <div><time>14:02:11</time><span>найдено персональных данных: 3, заменены метками</span></div>
+        <div><time>14:02:14</time><span>ответ модели получен, данные восстановлены</span></div>
+        <div><time>14:02:14</time><span class="ok">за пределы компании ушло персональных данных: 0</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="С чем работаем">
+  <div class="wrap">
+    <p>Подключаем</p>
+    <ul>
+      <li>GPT</li><li>Claude</li><li>Gemini</li><li>YandexGPT</li><li>GigaChat</li><li>Qwen</li><li>DeepSeek</li><li>Llama</li>
+    </ul>
+  </div>
+</section>
+
+<!-- что автоматизируем -->
+<section class="band" id="tasks">
+  <div class="wrap">
+    <div class="head">
+      <h2>Где нейросети снимают рутину быстрее всего</h2>
+      <p class="lead">Начинаем не с технологии, а с процесса: смотрим, где сотрудники тратят часы на повторяющуюся работу, и отдаём её ИИ. Решения — за человеком.</p>
+    </div>
+    <table class="flow">
+      <thead><tr><th>Отдел</th><th>Как сейчас</th><th>Как будет с ИИ</th></tr></thead>
+      <tbody>
+        <tr><td>Продажи</td><td data-l="Как сейчас">Менеджер вручную разбирает заявки, собирает КП из прайса и забывает перезвонить.</td><td data-l="Как будет с ИИ">ИИ оценивает заявку, готовит черновик КП по актуальному прайсу и ставит задачу в CRM.</td></tr>
+        <tr><td>Поддержка</td><td data-l="Как сейчас">Одни и те же вопросы в чатах и почте, ночные обращения ждут до утра.</td><td data-l="Как будет с ИИ">Ассистент отвечает круглосуточно по вашей базе знаний, сложные случаи передаёт человеку вместе с историей.</td></tr>
+        <tr><td>Документы</td><td data-l="Как сейчас">Счета, акты и договоры перепечатывают в 1С, реквизиты сверяют глазами.</td><td data-l="Как будет с ИИ">Документы распознаются, реквизиты сверяются автоматически, в 1С попадают черновики на подтверждение.</td></tr>
+        <tr><td>Финансы и отчёты</td><td data-l="Как сейчас">Отчёт для руководителя собирают из пяти таблиц к концу недели.</td><td data-l="Как будет с ИИ">Сводка по выручке, остаткам и дебиторке приходит сама, а на вопросы по цифрам отвечает чат.</td></tr>
+        <tr><td>Персонал</td><td data-l="Как сейчас">Новичок неделями ищет, где лежат регламенты, и отвлекает коллег.</td><td data-l="Как будет с ИИ">Корпоративный помощник знает инструкции и отвечает со ссылкой на пункт документа.</td></tr>
+        <tr><td>Маркетинг</td><td data-l="Как сейчас">Карточки товаров, тексты и ответы на отзывы пишутся по вечерам.</td><td data-l="Как будет с ИИ">Описания и ответы готовятся в вашем тоне, публикует их сотрудник после проверки.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- безопасность -->
+<section class="band sec" id="security">
+  <div class="wrap">
+    <div class="head">
+      <h2>Безопасность заложена в архитектуру, а не только в договор</h2>
+      <p class="lead">Для каждого процесса решаем, куда данным можно уходить. Чем чувствительнее информация, тем ближе к вам работает модель — вплоть до сервера в вашем офисе.</p>
+    </div>
+    <div class="sec-grid">
+      <div class="levels">
+        <h3>Где работает модель и что она видит</h3>
+        <div class="zones" aria-hidden="true"><span>Ваш сервер</span><span>Облако в России</span><span>Зарубежное облако</span></div>
+        <div class="level">
+          <div class="level-row"><strong>Облачные модели через шлюз</strong><em>наружу — только обезличенный текст</em></div>
+          <div class="track" style="--to:83%" aria-hidden="true"><i></i><i></i><i></i><b class="dash"></b></div>
+          <p>GPT, Claude, Gemini. Имена, телефоны и реквизиты до них не доходят: шлюз заменяет их метками ещё внутри компании. Подходит для маркетинга, обращений клиентов и работы с открытыми данными.</p>
+        </div>
+        <div class="level">
+          <div class="level-row"><strong>Российское облако</strong><em>данные не покидают РФ</em></div>
+          <div class="track" style="--to:50%" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+          <p>YandexGPT, GigaChat или открытые модели в дата-центре в России. Подходит для персональных данных клиентов и сотрудников.</p>
+        </div>
+        <div class="level">
+          <div class="level-row"><strong>Локально, в вашем контуре</strong><em>наружу не уходит ничего</em></div>
+          <div class="track" style="--to:17%" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+          <p>Qwen, DeepSeek, Llama на вашем сервере. Подходит для договоров, финансов и всего, что относится к коммерческой тайне.</p>
+        </div>
+      </div>
+
+      <article class="passport">
+        <header><h3>Паспорт безопасности проекта</h3><span>прикладываем к договору</span></header>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg>NDA подписываем до того, как увидим хоть один ваш документ.</li>
+          <li><svg><use href="#i-check"/></svg>Имена, телефоны, реквизиты и суммы заменяются метками до отправки в любую внешнюю модель.</li>
+          <li><svg><use href="#i-check"/></svg>Подключаем модели только на условиях, при которых провайдер не обучается на ваших запросах.</li>
+          <li><svg><use href="#i-check"/></svg>Права по ролям: бухгалтерия не видит переписку продаж, ассистент поддержки — финансы.</li>
+          <li><svg><use href="#i-check"/></svg>Журнал всех запросов к моделям хранится у вас: кто, когда и что отправил.</li>
+          <li><svg><use href="#i-check"/></svg>Отправка клиенту, оплаты и решения о людях — только после подтверждения сотрудником.</li>
+          <li><svg><use href="#i-check"/></svg>Ключи к моделям оформлены на вашу компанию, копий ваших документов у себя не храним.</li>
+          <li><svg><use href="#i-check"/></svg>Наш доступ к системам минимальный и закрывается после сдачи. Код и настройки остаются вам.</li>
+          <li><svg><use href="#i-check"/></svg>Помогаем с 152-ФЗ: согласия, политика обработки данных, уведомление Роскомнадзора.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- нейросети -->
+<section class="band" id="models">
+  <div class="wrap">
+    <div class="head">
+      <h2>Работаем со всеми нейросетями и не привязываем к одной</h2>
+      <p class="lead">Под каждую задачу подбираем модель по качеству, цене запроса и требованиям к данным. В одной компании спокойно уживаются три-четыре разные модели.</p>
+    </div>
+    <div class="models">
+      <div>
+        <h3>Зарубежные облачные</h3>
+        <p>Сильнее всего в текстах, анализе и сложных рассуждениях. Работают через шлюз с обезличиванием.</p>
+        <ul><li>GPT <small>OpenAI</small></li><li>Claude <small>Anthropic</small></li><li>Gemini <small>Google</small></li></ul>
+      </div>
+      <div>
+        <h3>Российские</h3>
+        <p>Данные хранятся и обрабатываются в России, удобно оплачивать в рублях.</p>
+        <ul><li>YandexGPT <small>Яндекс</small></li><li>GigaChat <small>Сбер</small></li></ul>
+      </div>
+      <div>
+        <h3>Открытые, для своего сервера</h3>
+        <p>Запускаются внутри компании, без интернета. Платите за сервер, а не за каждый запрос.</p>
+        <ul><li>Qwen</li><li>DeepSeek</li><li>Llama</li><li>Mistral</li></ul>
+      </div>
+    </div>
+    <div class="switch">
+      <div>
+        <h3>Если модель подорожает или станет недоступна, процессы не остановятся</h3>
+        <p class="muted" style="margin-top:12px">Все обращения к нейросетям идут через один шлюз. Замена модели — это смена настройки, а не переписывание системы: интеграции, права и журналы остаются на месте.</p>
+      </div>
+      <div>
+        <h3>Встраиваем в то, чем вы уже пользуетесь</h3>
+        <ul class="integr">
+          <li>1С</li><li>Битрикс24</li><li>amoCRM</li><li>RetailCRM</li><li>МойСклад</li><li>Telegram</li><li>MAX</li><li>WhatsApp</li><li>Почта</li><li>Яндекс 360</li><li>Google Таблицы</li><li>Wildberries и Ozon</li><li>Сайт и чат</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- этапы -->
+<section class="band" id="steps" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>От аудита до работающей системы — около трёх месяцев</h2>
+      <p class="lead">Платите поэтапно и видите результат на каждом шаге. Решение идти дальше принимаете вы — по цифрам пилота.</p>
+    </div>
+    <div class="steps">
+      <div class="scale" aria-hidden="true"><span></span><div><span>старт</span><span>4 нед.</span><span>8 нед.</span><span>12 нед.</span><span>дальше</span></div></div>
+      <div class="step">
+        <div><h3>Аудит процессов <span>1–2 недели · бесплатно</span></h3><p>Разговариваем с руководителем и сотрудниками, рисуем карту процессов, считаем, где ИИ окупится первым, и честно говорим, где он не нужен.</p></div>
+        <div class="bar"><b class="free" style="--s:0%;--w:12.5%">аудит</b></div>
+      </div>
+      <div class="step">
+        <div><h3>Пилот <span>2–4 недели</span></h3><p>Один процесс на реальных данных. Метрику успеха записываем до старта. Если пилот её не достиг, вы не платите за внедрение и не обязаны продолжать.</p></div>
+        <div class="bar"><b style="--s:12.5%;--w:25%">пилот</b></div>
+      </div>
+      <div class="step">
+        <div><h3>Внедрение <span>4–8 недель</span></h3><p>Интеграции с 1С и CRM, роли и доступы, журналы, инструкции и обучение команды.</p></div>
+        <div class="bar"><b style="--s:37.5%;--w:37.5%">внедрение</b></div>
+      </div>
+      <div class="step">
+        <div><h3>Сопровождение <span>по подписке</span></h3><p>Следим за качеством ответов, обновляем модели, добавляем новые сценарии по мере роста.</p></div>
+        <div class="bar"><b class="open" style="--s:75%;--w:25%">поддержка</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- калькулятор -->
+<section class="band calc" id="calc">
+  <div class="wrap">
+    <div class="head">
+      <h2>Сколько стоит рутина в вашей компании</h2>
+      <p class="lead">Подвиньте ползунки под свою команду. Расчёт простой: часы рутины × доля, которую берёт ИИ × стоимость часа сотрудника.</p>
+    </div>
+    <div class="calc-grid">
+      <form class="calc-form" id="calc-form" onsubmit="return false">
+        <div class="field">
+          <label for="c-people">Сотрудников с повторяющимися задачами <output id="o-people" for="c-people">10</output></label>
+          <input type="range" id="c-people" min="1" max="100" value="10">
+        </div>
+        <div class="field">
+          <label for="c-hours">Часов рутины в неделю на человека <output id="o-hours" for="c-hours">10</output></label>
+          <input type="range" id="c-hours" min="1" max="40" value="10">
+        </div>
+        <div class="field">
+          <label for="c-rate">Стоимость часа сотрудника с налогами <output id="o-rate" for="c-rate">600 ₽</output></label>
+          <input type="range" id="c-rate" min="200" max="3000" step="50" value="600">
+        </div>
+        <div class="field">
+          <label for="c-share">Какую долю рутины берёт ИИ <output id="o-share" for="c-share">30%</output></label>
+          <input type="range" id="c-share" min="10" max="60" step="5" value="30">
+        </div>
+      </form>
+      <div class="result" aria-live="polite">
+        <p class="sub">Можно вернуть в работу ежемесячно</p>
+        <p class="big" id="r-money">78 000 ₽</p>
+        <p class="sub" id="r-year">≈ 935 000 ₽ в год</p>
+        <dl>
+          <div><dt>Освобождается часов в месяц</dt><dd id="r-hours">130</dd></div>
+          <div><dt>Это примерно</dt><dd id="r-fte">0,8 ставки</dd></div>
+        </dl>
+        <div class="cmp">
+          <div>Рутина сейчас <span style="--w:100%"></span></div>
+          <div>Рутина с ИИ <span id="r-bar" style="--w:70%"></span></div>
+        </div>
+        <p class="note">Это оценка по вашим цифрам, а не обещание. Точный расчёт по каждому процессу даёт аудит.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- цены -->
+<section class="band" id="price">
+  <div class="wrap">
+    <div class="head">
+      <h2>Цены</h2>
+      <p class="lead">Стоимость внедрения фиксируем в договоре после аудита. Сами нейросети вы оплачиваете напрямую провайдеру, без нашей наценки: для небольшой компании это обычно от нескольких тысяч рублей в месяц, для локальной модели — сервер или его аренда.</p>
+    </div>
+    <div class="prices">
+      <div class="price hl">
+        <h3>Аудит</h3>
+        <p class="sum">0 ₽</p>
+        <p class="when">1–2 недели</p>
+        <p>Карта процессов, список задач для ИИ и расчёт окупаемости. Без обязательств.</p>
+      </div>
+      <div class="price">
+        <h3>Пилот</h3>
+        <p class="sum">от 90 000 <small>₽</small></p>
+        <p class="when">2–4 недели</p>
+        <p>Один процесс на ваших данных с замером эффекта. Засчитывается в стоимость внедрения.</p>
+      </div>
+      <div class="price">
+        <h3>Внедрение</h3>
+        <p class="sum">от 250 000 <small>₽</small></p>
+        <p class="when">4–8 недель</p>
+        <p>Интеграции, шлюз безопасности, роли и доступы, обучение сотрудников.</p>
+      </div>
+      <div class="price">
+        <h3>Сопровождение</h3>
+        <p class="sum">от 30 000 <small>₽/мес</small></p>
+        <p class="when">по подписке</p>
+        <p>Контроль качества, обновление моделей, доработки и новые сценарии.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- вопросы -->
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="head">
+      <h2>Частые вопросы</h2>
+      <p class="lead">Не нашли свой — задайте его в заявке, ответим в течение рабочего дня.</p>
+    </div>
+    <div>
+      <details open>
+        <summary>Наши данные не утекут в нейросеть?</summary>
+        <p>Персональные данные и реквизиты заменяются метками до того, как текст уйдёт во внешнюю модель, а ответ собирается обратно уже внутри вашего контура. Это важно и по закону: отправка персональных данных в зарубежный сервис по 152-ФЗ считается трансграничной передачей, о которой нужно уведомлять Роскомнадзор. Для коммерческой тайны ставим модель на ваш сервер — тогда наружу не уходит вообще ничего.</p>
+      </details>
+      <details>
+        <summary>Что будет, если ChatGPT или другой сервис станет недоступен?</summary>
+        <p>Модели подключены через единый шлюз, поэтому замена занимает часы, а не месяцы: переключаемся на российскую или локальную модель, а интеграции и сценарии продолжают работать.</p>
+      </details>
+      <details>
+        <summary>Нужен ли свой сервер?</summary>
+        <p>Для облачной схемы — нет. Для локальной нужен сервер с видеокартой: для команды в несколько десятков человек часто хватает одного сервера с одной-двумя картами. Подберём конфигурацию под вашу нагрузку или арендуем выделенный сервер в российском дата-центре, если покупать оборудование не хочется.</p>
+      </details>
+      <details>
+        <summary>Мы небольшая компания. Нам это вообще нужно?</summary>
+        <p>Если хотя бы несколько сотрудников по несколько часов в неделю делают одно и то же — переносят данные, отвечают на типовые вопросы, собирают отчёты — внедрение обычно окупается. Аудит бесплатный: если окажется, что выгоды нет, мы так и скажем.</p>
+      </details>
+      <details>
+        <summary>ИИ заменит наших сотрудников?</summary>
+        <p>Задача — снять с людей рутину, а не людей с работы. ИИ готовит черновики, разбирает входящие и ищет информацию, а решения и отправка остаются за сотрудником.</p>
+      </details>
+      <details>
+        <summary>А если нейросеть ошибётся?</summary>
+        <p>Важные действия — отправка клиенту, проведение документа, оплата — проходят через подтверждение человеком. Ответы ассистента ссылаются на источник, а качество мы замеряем ещё на пилоте, до запуска на всю компанию.</p>
+      </details>
+      <details>
+        <summary>Что потребуется от нас?</summary>
+        <p>Ответственный со стороны компании, 2–3 часа в неделю на встречи во время пилота и доступ к тестовым данным. Всё остальное делаем мы.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- заявка -->
+<section class="band contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Начнём с бесплатного аудита</h2>
+      <p class="lead">Расскажите, где команда теряет больше всего времени. Ответим в течение рабочего дня и предложим два-три процесса для старта. NDA подпишем по первому запросу.</p>
+      <ul class="reach">
+        <li><span>Телефон</span><a href="tel:+74955550142">+7 495 555-01-42</a></li>
+        <li><span>Почта</span><a href="mailto:hello@neurotsekh.ru">hello@neurotsekh.ru</a></li>
+        <li><span>Telegram</span><a href="https://t.me/neurotsekh">@neurotsekh</a></li>
+        <li><span>Часы работы</span>пн–пт, 9:00–19:00 по Москве</li>
+      </ul>
+    </div>
+
+    <form class="form" id="lead" novalidate>
+      <div class="two">
+        <div class="in"><label for="f-name">Как к вам обращаться</label><input id="f-name" name="name" autocomplete="name" required><span class="err"></span></div>
+        <div class="in"><label for="f-contact">Телефон или Telegram</label><input id="f-contact" name="contact" autocomplete="tel" required><span class="err"></span></div>
+      </div>
+      <div class="in"><label for="f-company">Компания и сфера</label><input id="f-company" name="company" autocomplete="organization" placeholder="Например, оптовая торговля, 25 сотрудников"><span class="err"></span></div>
+      <div class="in"><label for="f-task">Что хотите автоматизировать</label><textarea id="f-task" name="task" placeholder="Менеджеры тратят полдня на счета и КП…"></textarea><span class="err"></span></div>
+      <label class="agree" id="f-agree-wrap"><input type="checkbox" id="f-agree" name="agree"><span>Согласен на обработку персональных данных по <a href="#privacy">политике конфиденциальности</a></span></label>
+      <button class="btn" type="submit">Отправить заявку <svg><use href="#i-arrow"/></svg></button>
+      <p class="hint">Данные из формы видим только мы и используем только для ответа.</p>
+      <div class="done" role="status">
+        <svg><use href="#i-check"/></svg>
+        <h3>Спасибо, заявка заполнена</h3>
+        <p class="lead">Это демонстрационная версия сайта: форма пока никуда не отправляет данные. При запуске подключим её к почте, CRM или Telegram.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="privacy">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><svg><use href="#i-logo"/></svg>Нейроцех</a>
+      <p>Внедряем искусственный интеллект в малый и средний бизнес и автоматизируем рабочие процессы. Безопасно для данных.</p>
+    </div>
+    <div>
+      <b>Разделы</b>
+      <ul><li><a href="#tasks">Что автоматизируем</a></li><li><a href="#security">Безопасность</a></li><li><a href="#models">Нейросети</a></li><li><a href="#price">Цены</a></li></ul>
+    </div>
+    <div>
+      <b>Контакты</b>
+      <ul><li><a href="tel:+74955550142">+7 495 555-01-42</a></li><li><a href="mailto:hello@neurotsekh.ru">hello@neurotsekh.ru</a></li><li><a href="https://t.me/neurotsekh">Telegram</a></li></ul>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> Нейроцех · <a href="#privacy">Политика конфиденциальности</a> · <a href="#privacy">Согласие на обработку данных</a></span>
+      <span>Название, контакты и цены на этой странице — образец.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
